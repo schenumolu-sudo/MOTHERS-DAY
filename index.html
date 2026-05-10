@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Mother's Day</title>
+<title>Mother's Day Gift</title>
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: Arial, sans-serif;
+    font-family:Arial,sans-serif;
 }
 
 body{
@@ -18,37 +18,106 @@ body{
     display:flex;
     justify-content:center;
     align-items:center;
-    background:linear-gradient(135deg,#ff9ecf,#ffd6e7);
+    background:linear-gradient(135deg,#ffb6d9,#ffdce9);
     overflow:hidden;
 }
 
-.card{
-    width:400px;
-    padding:40px;
+.container{
     text-align:center;
-    background:white;
-    border-radius:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
-    animation:float 3s ease-in-out infinite;
 }
 
-h1{
-    color:#ff4f8b;
-    font-size:38px;
-    margin-bottom:20px;
+/* Hide checkbox */
+#openGift{
+    display:none;
 }
 
-p{
-    color:#555;
+/* Gift box */
+.gift{
+    width:160px;
+    height:160px;
+    background:#ff4f8b;
+    position:relative;
+    margin:auto;
+    cursor:pointer;
+    border-radius:10px;
+    transition:.6s;
+}
+
+.gift::before{
+    content:"";
+    position:absolute;
+    width:30px;
+    height:160px;
+    background:#fff;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.gift::after{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:30px;
+    background:#fff;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+/* Bow */
+.lid{
+    width:180px;
+    height:40px;
+    background:#ff2d73;
+    position:absolute;
+    top:-20px;
+    left:-10px;
+    border-radius:10px;
+    transition:.8s;
+}
+
+.lid::before,
+.lid::after{
+    content:"";
+    position:absolute;
+    width:35px;
+    height:35px;
+    border:8px solid #ff2d73;
+    border-radius:50%;
+    top:-20px;
+}
+
+.lid::before{
+    left:45px;
+}
+
+.lid::after{
+    right:45px;
+}
+
+/* Message */
+.message{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+    max-width:400px;
+    margin-top:40px;
+}
+
+.message h1{
+    color:#ff2d73;
+    margin-bottom:15px;
+}
+
+.message p{
     font-size:20px;
+    color:#444;
     line-height:1.5;
 }
 
 .heart{
-    font-size:40px;
-    color:red;
+    font-size:50px;
+    margin-top:20px;
     animation:beat 1s infinite;
-    margin-bottom:15px;
 }
 
 @keyframes beat{
@@ -56,48 +125,42 @@ p{
     50%{transform:scale(1.2);}
 }
 
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-10px);}
+/* Open animation */
+#openGift:checked + label .lid{
+    transform:translateY(-100px) rotate(-15deg);
 }
 
-.floating-heart{
-    position:absolute;
-    color:white;
-    font-size:25px;
-    animation:rise 8s linear infinite;
-}
-
-@keyframes rise{
-    from{
-        transform:translateY(100vh);
-        opacity:1;
-    }
-    to{
-        transform:translateY(-100px);
-        opacity:0;
-    }
+#openGift:checked ~ .message{
+    opacity:1;
+    transform:translateY(0);
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <div class="heart">❤️</div>
-    <h1>Happy Mother's Day</h1>
-    <p>
-        Mom, thank you for your love, strength, and endless support.  
-        You make every day brighter.  
-        I love you forever. 💖
-    </p>
-</div>
+<div class="container">
 
-<div class="floating-heart" style="left:10%; animation-delay:0s;">♥</div>
-<div class="floating-heart" style="left:30%; animation-delay:2s;">♥</div>
-<div class="floating-heart" style="left:50%; animation-delay:4s;">♥</div>
-<div class="floating-heart" style="left:70%; animation-delay:1s;">♥</div>
-<div class="floating-heart" style="left:90%; animation-delay:3s;">♥</div>
+    <input type="checkbox" id="openGift">
+
+    <label for="openGift">
+        <div class="gift">
+            <div class="lid"></div>
+        </div>
+    </label>
+
+    <div class="message">
+        <h1>Happy Mother’s Day! 💐</h1>
+        <p>
+            Mom, thank you for your endless love, your kindness,
+            and always being there for me.  
+            You mean the world to me.  
+            I love you forever.
+        </p>
+        <div class="heart">❤️</div>
+    </div>
+
+</div>
 
 </body>
 </html>
